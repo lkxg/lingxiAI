@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="violet" data-fontsize="md">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="灵犀 Chat：使用你自己的 API endpoint 和 key 的 AI 聊天，无需注册，数据只保存在本地浏览器。" />
+    <title>灵犀 Chat</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="对话列表">
+        <div class="sidebar-head">
+          <a class="brand" href="./" aria-label="灵犀 Chat 首页">
+            <span class="brand-logo" data-icon="sparkles" data-size="18"></span>
+            <span class="brand-text"><b>灵犀</b><small>AI Chat</small></span>
+          </a>
+          <button class="icon-btn" id="btn-collapse" type="button" title="收起侧栏" data-icon="panel-left"></button>
+        </div>
+
+        <button class="new-chat" id="btn-new" type="button">
+          <span data-icon="square-pen" data-size="17"></span>
+          <span>新对话</span>
+          <kbd class="kbd" id="kbd-new">Ctrl ⇧ O</kbd>
+        </button>
+
+        <label class="search">
+          <span class="search-icon" data-icon="search" data-size="15"></span>
+          <input id="search" type="search" placeholder="搜索对话" autocomplete="off" />
+        </label>
+
+        <nav class="conv-list" id="conv-list"></nav>
+
+        <div class="sidebar-foot">
+          <button class="foot-btn" id="btn-settings" type="button">
+            <span data-icon="settings" data-size="17"></span>
+            <span>设置</span>
+          </button>
+          <button class="icon-btn" id="btn-theme" type="button" title="切换主题"></button>
+        </div>
+      </aside>
+      <div class="backdrop" id="backdrop"></div>
+
+      <main class="main" id="main">
+        <header class="topbar">
+          <button class="icon-btn only-collapsed" id="btn-sidebar" type="button" title="展开侧栏" data-icon="panel-left"></button>
+          <button class="icon-btn only-collapsed" id="btn-new-top" type="button" title="新对话" data-icon="square-pen"></button>
+          <div class="model-picker" id="model-picker">
+            <button class="model-btn" id="btn-model" type="button" aria-haspopup="listbox"></button>
+          </div>
+          <div class="topbar-title" id="conv-title"></div>
+          <div class="topbar-actions">
+            <button class="icon-btn" id="btn-conv-settings" type="button" title="对话设置（系统提示词 / 角色）" data-icon="sliders"></button>
+            <div class="menu-anchor">
+              <button class="icon-btn" id="btn-export" type="button" title="导出 / 更多" data-icon="more"></button>
+            </div>
+          </div>
+        </header>
+
+        <section class="chat" id="chat">
+          <div class="chat-inner" id="messages"></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <button class="scroll-bottom" id="btn-scroll-bottom" type="button" title="回到底部" data-icon="arrow-down"></button>
+          <div class="composer" id="composer">
+            <div class="attachments" id="attachments"></div>
+            <textarea id="input" rows="1" placeholder="给 AI 发消息…" aria-label="输入消息"></textarea>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <button class="icon-btn" id="btn-attach" type="button" title="添加图片或文本文件" data-icon="paperclip"></button>
+                <span class="composer-hint" id="composer-hint"></span>
+              </div>
+              <button class="send-btn" id="btn-send" type="button" title="发送" disabled></button>
+            </div>
+            <input type="file" id="file-input" multiple hidden />
+          </div>
+          <p class="disclaimer">AI 可能会出错，请核实重要信息 · 对话仅保存在本浏览器中</p>
+        </footer>
+
+        <div class="drop-overlay" id="drop-overlay">
+          <div class="drop-card">
+            <span data-icon="upload" data-size="28"></span>
+            <b>松开即可添加文件</b>
+            <small>支持图片（视觉模型）和文本 / 代码文件</small>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="layer-root"></div>
+    <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+    <script src="vendor/marked.umd.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="vendor/highlight.min.js"></script>
+    <script src="vendor/katex/katex.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

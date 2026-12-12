@@ -1,0 +1,15 @@
+{
+  "name": "lingxi-chat",
+  "version": "1.0.0",
+  "description": "灵犀 Chat：使用自己的 API endpoint 和 key 的 AI 聊天网站，无需注册",
+  "private": true,
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DEMO=1 node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
